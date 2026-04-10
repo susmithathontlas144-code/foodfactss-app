@@ -1,7 +1,18 @@
+import { useNavigate } from 'react-router-dom'
+
+const navigate = useNavigate()
+
+const handleClick = () => {
+  navigate(`/product/${product.code}`)
+}
+
+<div onClick={handleClick}></div>
+
 function FoodCard({ product }) {
   const { product_name, brands, nutriments, image_small_url } = product
 
   return (
+
     <div className="food-card">
       <img
         src={image_small_url || "https://via.placeholder.com/100"}
