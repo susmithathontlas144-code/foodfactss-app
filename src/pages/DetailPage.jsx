@@ -1,10 +1,13 @@
 import { useParams, useNavigate } from 'react-router-dom'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useContext } from 'react'
 import axios from 'axios'
+import { SavedContext } from '../context/SavedContext' // make sure path is correct
 
 function DetailPage() {
   const { barcode } = useParams()
   const navigate = useNavigate()
+
+  const { saved, dispatch } = useContext(SavedContext)
 
   const [product, setProduct] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -21,6 +24,9 @@ function DetailPage() {
     fetchProduct()
   }, [barcode])
 
+  // ✅ check if already saved
+  const isSaved = saved.some(p => p.code === barcode)
+
   if (loading) return <p>Loading...</p>
 
   return (
@@ -32,6 +38,19 @@ function DetailPage() {
 
       <p>Calories: {product.nutriments?.['energy-kcal_100g']}</p>
       <p>Protein: {product.nutriments?.proteins_100g}</p>
+
+      {/* ✅ Save / Remove button */}
+      <button
+        onClick={() => {
+          if (isSaved) {
+            dispatch({ type: 'REMOVE', code: barcode })
+          } else {
+            dispatch({ type: 'ADD', product })
+          }
+        }}
+      >
+        {isSaved ? "Remove" : "Save"}
+      </button>
     </div>
   )
 }
