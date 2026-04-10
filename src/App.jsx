@@ -26,7 +26,7 @@ const [saved, dispatch] = useReducer(reducer, [])
 function App() {
   return (
     <>
-      <NavBar />
+      <NavBar savedCount={saved.length} />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/product/:barcode" element={<DetailPage />} />

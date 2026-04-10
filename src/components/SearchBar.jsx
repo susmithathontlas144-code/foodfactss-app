@@ -1,5 +1,11 @@
 import { useState } from 'react'
 
+if (!query.trim()) {
+  setError("Enter something")
+  return
+}
+
+
 function SearchBar({ onSearch }) {
   const [query, setQuery] = useState('')
 
