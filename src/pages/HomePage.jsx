@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import SearchBar from './components/SearchBar'
 import FoodList from './components/FoodList'
+import useFoodSearch from '../hooks/useFoodSearch'
+
+const { results, loading, error, searchFood } = useFoodSearch()
 
 function App() {
   const [results, setResults] = useState([])
@@ -32,7 +35,6 @@ function App() {
     <div>
       <h1>🥗 FoodFacts</h1>
 
-      <SearchBar onSearch={handleSearch} />
 
       {!loading && results.length === 0 && (
   <p>Search for a food above to see its nutrition info.</p>
