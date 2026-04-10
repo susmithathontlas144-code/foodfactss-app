@@ -6,8 +6,26 @@ function App() {
   const [results, setResults] = useState([])
   const [loading, setLoading] = useState(false)
 
-  const handleSearch = (query) => {
-    console.log(query)
+  const handleSearch = async (query) => {
+  setLoading(true)
+
+  try {
+    const url = `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(query)}&json=1&page_size=10`
+
+    const response = await fetch(url)
+    const data = await response.json()
+
+    const filtered = data.products.filter(
+      (p) => p.product_name && p.product_name.trim() !== ''
+    )
+
+    setResults(filtered)
+
+  } catch (error) {
+    console.error(error)
+  } finally {
+    setLoading(false)
+  }
   }
 
   return (
@@ -16,7 +34,9 @@ function App() {
 
       <SearchBar onSearch={handleSearch} />
 
-      {loading && <p>Loading...</p>}
+      {!loading && results.length === 0 && (
+  <p>Search for a food above to see its nutrition info.</p>
+  )}
 
       <FoodList products={results} />
     </div>
