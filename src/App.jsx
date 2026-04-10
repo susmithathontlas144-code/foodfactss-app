@@ -1,19 +1,26 @@
+import { useState } from 'react'
+import SearchBar from './components/SearchBar'
 import FoodList from './components/FoodList'
 
-const fakeProducts = [
-  {
-    code: "1",
-    product_name: "Banana",
-    brands: "Nature",
-    nutriments: {
-      "energy-kcal_100g": 89,
-      proteins_100g: 1.1,
-      carbohydrates_100g: 23,
-      fat_100g: 0.3
-    }
-  }
-]
-
 function App() {
-  return <FoodList products={fakeProducts} />
+  const [results, setResults] = useState([])
+  const [loading, setLoading] = useState(false)
+
+  const handleSearch = (query) => {
+    console.log(query)
+  }
+
+  return (
+    <div>
+      <h1>🥗 FoodFacts</h1>
+
+      <SearchBar onSearch={handleSearch} />
+
+      {loading && <p>Loading...</p>}
+
+      <FoodList products={results} />
+    </div>
+  )
 }
+
+export default App
